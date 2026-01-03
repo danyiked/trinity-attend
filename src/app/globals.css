@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Premium Blue Palette */
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #2563eb;
+  --color-secondary-foreground: #ffffff;
+  
+  --color-background: #ffffff;
+  --color-foreground: #020617;
+  
+  --color-card: #ffffff;
+  --color-card-foreground: #020617;
+  
+  --color-popover: #ffffff;
+  --color-popover-foreground: #020617;
+  
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  
+  --color-accent: #eff6ff;
+  --color-accent-foreground: #1e3a8a;
+  
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #3b82f6;
+
+  --radius: 1rem;
+
+  /* Custom Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-inter), ui-serif, Georgia, serif;
+
+  /* Deep Blue Gradients */
+  --background-image-brand: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+  --background-image-glass: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.4));
+}
+
+.dark {
+  --color-background: #000000; /* Pure Black */
+  --color-foreground: #f8fafc;
+  --color-card: #050505;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #050505;
+  --color-popover-foreground: #f8fafc;
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #60a5fa;
+  --color-secondary-foreground: #020617;
+  --color-muted: #111111;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #1e3a8a;
+  --color-accent-foreground: #f8fafc;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #1a1a1a;
+  --color-input: #1a1a1a;
+  --color-ring: #3b82f6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans selection:bg-primary/30 selection:text-primary;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, .font-serif {
+    @apply font-sans font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+  
+  .dark .glass-card {
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-2xl;
+  }
+
+  .glass-morphism {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-brand;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Shard / Broken Glass Effect */
+  .glass-shard {
+    @apply absolute pointer-events-none opacity-0 rounded-2xl;
+    /* Light Mode: Stronger blue glow and visibility */
+    @apply border border-blue-500/30 shadow-[0_0_25px_rgba(59,130,246,0.5)];
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(255, 255, 255, 0.4) 100%);
+    backdrop-filter: blur(8px);
+  }
+
+  .dark .glass-shard {
+    /* Dark Mode: Glowing effect */
+    @apply border-white/10 shadow-[0_0_20px_rgba(59,130,246,0.3)];
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
