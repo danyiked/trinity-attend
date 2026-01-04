@@ -70,6 +70,7 @@ interface Course {
   totalWeeks: number;
   scheduledDays: string[];
   attendanceSessions?: AttendanceSession[];
+  _count?: { attendanceSessions: number };
 }
 
 
@@ -78,17 +79,21 @@ interface LecturerProfile {
     userId: string;
     facultyId: string;
     departmentId: string;
+    faculty: { id: string; name: string };
+    department: { id: string; name: string };
+    courses: any[];
 }
 
 type DashboardData = {
   lecturer: LecturerProfile & {
       name: string | null;
       email: string | null;
-      image: string | null;
-      title: string | null;
+      image: string | null | undefined;
+      title: string | null | undefined;
+      position: string | null | undefined;
       role: string;
   };
-  courses: (Course & { _count?: { attendanceSessions: number } })[];
+  courses: Course[];
 };
 
 import { QRCodeDisplay } from "@/components/attendance/qr-code-display";
@@ -126,13 +131,18 @@ interface Student {
 
 interface AttendanceSession {
     id: string;
+    courseId: string;
     week: number;
-    startTime: string;
-    endTime: string;
-    qrCode: string;
+    date: string | Date;
+    startTime: string | Date;
+    endTime: string | Date;
+    qrCode: string | null;
     isActive: boolean;
-    course: {
+    isCompleted: boolean;
+    completedAt: string | Date | null;
+    course?: {
         code: string;
+        title?: string;
     };
 }
 
@@ -600,7 +610,7 @@ export function LecturerDashboardClient({ initialData }: { initialData: Dashboar
                                         </CardTitle>
                                     </CardHeader>
                                     <CardContent className="flex flex-col items-center">
-                                        <QRCodeDisplay value={activeSession.qrCode} size={180} />
+                                        <QRCodeDisplay value={activeSession.qrCode || ""} size={180} />
                                         <Button className="mt-4 w-full" variant="outline" onClick={handleEndWeek} disabled={loading}>
                                             End Class Week {activeSession.week}
                                         </Button>

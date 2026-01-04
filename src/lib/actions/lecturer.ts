@@ -51,6 +51,7 @@ export async function getLecturerDashboardData() {
       email: session.user.email,
       title: session.user.lecturerTitle,
       position: session.user.position,
+      role: session.user.role,
     },
     courses: lecturerProfile.courses,
   };
